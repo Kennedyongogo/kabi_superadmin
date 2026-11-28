@@ -34,29 +34,24 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <Routes>
-        <Route
-          path="/login"
-          element={session ? <Navigate to="/" replace /> : <Login onLogin={handleLogin} />}
-        />
-        <Route
-          element={
-            session ? (
-              <AppShell session={session} onSignOut={handleSignOut} onUserUpdate={handleUserUpdate} />
-            ) : (
-              <Navigate to="/login" replace />
-            )
-          }
-        >
-          <Route index element={<Home />} />
-          <Route path="shops" element={<Shops />} />
-          <Route path="shops/:id" element={<ShopDetails />} />
-          <Route path="users" element={<Users />} />
-          <Route path="riders" element={<Riders />} />
-          <Route path="settings" element={<Settings />} />
-        </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      {!session ? (
+        <Routes>
+          <Route path="/" element={<Login onLogin={handleLogin} />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      ) : (
+        <Routes>
+          <Route element={<AppShell session={session} onSignOut={handleSignOut} onUserUpdate={handleUserUpdate} />}>
+            <Route index element={<Home />} />
+            <Route path="shops" element={<Shops />} />
+            <Route path="shops/:id" element={<ShopDetails />} />
+            <Route path="users" element={<Users />} />
+            <Route path="riders" element={<Riders />} />
+            <Route path="settings" element={<Settings />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      )}
     </BrowserRouter>
   );
 }

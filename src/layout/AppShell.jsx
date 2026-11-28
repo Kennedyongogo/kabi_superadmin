@@ -5,7 +5,7 @@ import Avatar from "../components/Avatar.jsx";
 import "./AppShell.css";
 
 const NAV_ITEMS = [
-  { to: "/", label: "Home", icon: <HomeIcon />, end: true },
+  { to: "/", label: "Dashboard", icon: <HomeIcon />, end: true },
   { to: "/shops", label: "Shops", icon: <ShopIcon /> },
   { to: "/users", label: "Users", icon: <UsersIcon /> },
   { to: "/riders", label: "Riders", icon: <RiderIcon /> },
@@ -113,7 +113,7 @@ export default function AppShell({ session, onSignOut, onUserUpdate }) {
       <div className="shell__scrim" onClick={closeMenu} aria-hidden="true" />
 
       <main className="shell__main">
-        <Outlet context={{ user, token, onUserUpdate }} />
+        <Outlet context={{ user, token, onUserUpdate, onSignOut }} />
       </main>
     </div>
   );
@@ -148,9 +148,10 @@ function ProfileMenu({ user, onSignOut, onOpen }) {
         }}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="Open profile menu"
+        aria-label={`Open account menu for ${user.full_name || "you"}`}
       >
-        <Avatar user={user} />
+        <Avatar user={user} size="sm" />
+        <span className="profile__name">{user.full_name?.split(" ")[0] || "Account"}</span>
       </button>
 
       {open && (
