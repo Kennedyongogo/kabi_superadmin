@@ -335,12 +335,12 @@ function ReviewDialog({ row, token, onClose, onReviewed }) {
   ];
 
   return (
-    <Modal labelledBy="review-title" onClose={onClose} busy={busy} size="xl">
+    <Modal labelledBy="review-title" onClose={onClose} busy={busy} size="xl" fit>
       {(close) => (
         <div className="review">
           <header className="review__head">
             <DocThumb token={token} userId={row.user_id} kind="selfie" has={row.documents?.includes("selfie")} className="review__avatar" />
-            <div>
+            <div className="review__who">
               <div className="review__tags">
                 <span className={`pill pill--${row.status}`}>{STATUS_WORDS[row.status]}</span>
                 {row.plate && <span className="plate">{row.plate}</span>}
@@ -348,13 +348,20 @@ function ReviewDialog({ row, token, onClose, onReviewed }) {
               <h2 id="review-title" className="modal__title">
                 {name}
               </h2>
-              <p className="modal__subtitle">Rotejo rider · {row.stage} stage</p>
+              <p className="modal__subtitle">
+                Rotejo rider
+                {row.stage ? ` · ${row.stage} stage` : ""}
+                {row.rider?.phone ? ` · ${row.rider.phone}` : ""}
+              </p>
             </div>
           </header>
 
           <div className="review__body">
             <section className="review__docs" aria-label="Documents">
-              <h3 className="review__label">Documents</h3>
+              <div className="review__section-head">
+                <h3 className="review__label">Documents</h3>
+                <p className="review__tip">Match selfie to ID, and plate to bike photo.</p>
+              </div>
               <div className="review__gallery">
                 {DOCUMENTS.map((doc) => (
                   <DocTile
@@ -367,10 +374,9 @@ function ReviewDialog({ row, token, onClose, onReviewed }) {
                   />
                 ))}
               </div>
-              <p className="review__tip">Check the name and face on the ID match the selfie, and the plate matches the bike photo.</p>
             </section>
 
-            <section aria-label="Details">
+            <section className="review__details" aria-label="Details">
               <h3 className="review__label">Details</h3>
               <dl className="review__facts">
                 {facts.map(([label, value]) => (
@@ -382,7 +388,7 @@ function ReviewDialog({ row, token, onClose, onReviewed }) {
               </dl>
               {row.review_note && (
                 <p className="review__prior">
-                  <strong>Last note to rider:</strong> {row.review_note}
+                  <strong>Last note:</strong> {row.review_note}
                 </p>
               )}
             </section>
@@ -403,7 +409,7 @@ function ReviewDialog({ row, token, onClose, onReviewed }) {
               <textarea
                 id="reject-note"
                 ref={noteRef}
-                rows={3}
+                rows={2}
                 value={note}
                 maxLength={400}
                 onChange={(event) => {
